@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find pairs of frames that show the same place in two different states.
 
-The 2026-08 conclusion in SCENARIOS.md was that stock footage does not carry states — a wet
+The 2026-08 conclusion was that stock footage does not carry states — a wet
 floor and a dry floor look like the same shop, so the cases where a VLM might earn its place
 are the cases nobody films. That was a conclusion about STOCK footage. Process films are
 different: Gilbreth filmed a bench being emptied, and a 1954 supermarket film shows shelves

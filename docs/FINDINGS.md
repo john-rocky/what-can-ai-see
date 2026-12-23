@@ -210,7 +210,7 @@ same question on **every** clip and encoding (`stab` 0.00). North Micro flips on
 half of them at `g2` and `g12`.
 
 **Not shown:** one pair, one event. This is a worked example of the method, not a
-result about falls. Six models are still downloading.
+result about falls.
 
 ---
 
@@ -309,8 +309,8 @@ description would have got all four of these right.
 *Source: `runs/field-v1/scores.json` — 2 models x 4 encodings x 4 events = 32 cells,
 12 clips in 6 matched pairs (3 synthetic floor, 3 field), greedy decoding.*
 
-> **Superseded in size, not in direction.** `runs/field-v2/scores.json` is the run
-> the site and the post drafts quote: 6 models x 4 encodings x 7 events = 136
+> **Superseded in size, not in direction.** `runs/field-v2/scores.json` is the larger
+> run: 6 models x 4 encodings x 7 events = 136
 > cells, 134 matched pairs. There: recall 1.00 in 98 cells, false-alarm rate 1.00
 > in 78, **86 of 136 (63%) at chance or worse**, and of the 134 pairs 23 are real
 > detections, 99 trigger-happy, 9 blind, 3 inverted. The 91% below is this smaller
@@ -711,9 +711,7 @@ where the VLM earns its place. The most dramatic one does not need it.
 1. **No VLM result in this benchmark should be published without its baseline
    row.** The number alone cannot distinguish "the model understood" from "the
    pixels changed".
-2. **The X thread must not lead with the hand.** It leads with the event a
-   thresholded difference solves better.
-3. The next comparison to run is a detector-plus-zone rule (`yolox-s` and
+2. The next comparison to run is a detector-plus-zone rule (`yolox-s` and
    `rf-detr` are both in the catalog), which is what an integrator would actually
    deploy for intrusion — and which needs a polygon drawn per camera. Measuring
    that configuration cost against "one sentence, no tuning" is the other half of
@@ -871,7 +869,6 @@ the others, in an unknown direction.
 
 Ranked by false alarms alone, LFM2.5-VL 450M comes **third of seven** at 20% —
 ahead of Holo2 4B, North Micro Vision and Qwen3-VL 2B, all several times its size.
-That reading was one edit away from being posted.
 
 It is answering at chance. It says Yes on 20% of the windows where the event has
 happened and on 20% of the windows where it has not. **The two rates are the same
@@ -1046,8 +1043,7 @@ subjects.
 worse than not: background subtraction on a cross-scene pair measures how different
 two videos are. On the two glass-shatter pairs, which have this defect, it scored
 26/26 false alarms on one and 0/20 on the other — a gap that says nothing about the
-method. Those numbers are already flagged as unusable in the post drafts; this is
-the general form of that flag.
+method.
 
 **The VLM numbers are weaker than they look, in a way that is easy to miss.** A
 model can separate a cross-scene pair by recognising the scene rather than the
@@ -1124,7 +1120,7 @@ Yes anyway, which is how a 100%-detection model lands at 0.50.
 
 ### What this does to the corpus plan
 
-`line-stopped` was one of the events in the original brief, and it is a `dwell`
+`line-stopped` was one of the original events, and it is a `dwell`
 class: the evidence is a *lack* over time. The `state` and `change` classes (spill,
 hand entering, glass shattering) are where every working cell in this benchmark
 lives. F6 predicted the sourcing difficulty of incidents; this predicts something
@@ -1177,8 +1173,8 @@ fitted on the clip's own quiet opening.
 
 ### Quiet tier — a conveyor that runs and never stops
 
-The brief asked for false alarms per hour. With a clip whose correct answer is No
-throughout, that is a direct measurement and needs no pair at all:
+With a clip whose correct answer is No
+throughout, false alarms per hour is a direct measurement and needs no pair at all:
 
 | method | false alarms | per hour |
 |---|---|---|
@@ -1403,7 +1399,7 @@ output is believed.
 ## Open, not yet measured
 
 - **Six of eight models.** Only LFM2.5-VL 450M and North Micro Vision have run.
-  The rest are downloading at ~0.5 MB/s; ~15 GB to go. MiniCPM-V 4.6 is the one
+  MiniCPM-V 4.6 is the one
   to watch — at 64 visual tokens it is the direct test of whether the budget,
   not the parameter count, is the binding constraint.
 - **The degradation ladder.** `tools/degrade.py` renders all five axes at three
