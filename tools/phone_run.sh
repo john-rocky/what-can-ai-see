@@ -19,7 +19,7 @@
 set -u
 MODEL=${1:?usage: phone_run.sh <catalog-id> [n-windows]}
 N=${2:-}
-UDID=${WCAS_UDID:-A6F3E849-1947-5202-9AD1-9C881CA58EEF}   # DaisukeのiPhone (iPhone 17 Pro)
+UDID=${WCAS_UDID:?set WCAS_UDID to your device id (xcrun devicectl list devices)}
 BUNDLE=com.whatcanaisee.phonebench
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT" || exit 1
